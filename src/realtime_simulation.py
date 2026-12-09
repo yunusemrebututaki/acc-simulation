@@ -190,8 +190,8 @@ def draw_section(title, y):
     pygame.draw.line(
         SCREEN,
         PANEL_LINE,
-        (PANEL_LEFT + 14, y + 21),
-        (WIDTH - 14, y + 21),
+        (PANEL_LEFT + 14, y + 18),
+        (WIDTH - 14, y + 18),
         1
     )
 
@@ -362,18 +362,22 @@ def draw_dashboard():
         (PANEL_LEFT, 0, PANEL_WIDTH, HEIGHT)
     )
 
+    y = 10
+
     draw_text(
         "ACC CONTROL CENTER",
         PANEL_LEFT + 14,
-        16,
+        y,
         WHITE,
         FONT
     )
 
+    y += 26
+
     draw_text(
         f"SIM TIME: {simulation_time:.1f} s",
         PANEL_LEFT + 14,
-        45,
+        y,
         LIGHT_GRAY,
         TINY_FONT
     )
@@ -381,12 +385,15 @@ def draw_dashboard():
     draw_text(
         f"SPEED: {simulation_speed:.0f}x (1/2/3)",
         PANEL_LEFT + 145,
-        45,
+        y,
         GREEN,
         TINY_FONT
     )
 
-    draw_section("EGO VEHICLE", 75)
+    y += 20
+
+    draw_section("EGO VEHICLE", y)
+    y += 22
 
     lane_status = (
         "CHANGING"
@@ -397,35 +404,40 @@ def draw_dashboard():
     draw_text(
         f"Speed: {ego.speed * 3.6:.1f} km/h",
         PANEL_LEFT + 14,
-        105,
+        y,
         GREEN
     )
+    y += 17
 
     draw_text(
         f"Acceleration: {ego.acceleration:.2f} m/s2",
         PANEL_LEFT + 14,
-        126
+        y
     )
+    y += 17
 
     draw_text(
         f"Current lane: {ego_lane + 1}",
         PANEL_LEFT + 14,
-        147
+        y
     )
+    y += 17
 
     draw_text(
         f"Driving mode: {lane_status}",
         PANEL_LEFT + 14,
-        168,
+        y,
         ORANGE if lane_status == "CHANGING" else GREEN
     )
+    y += 17
 
     draw_text(
         "Road: Dry Asphalt (Fixed)",
         PANEL_LEFT + 14,
-        189,
+        y,
         YELLOW
     )
+    y += 17
 
     brake_text = (
         f"ACC: {'ACTIVE' if leader_id else 'SPEED CONTROL'}"
@@ -436,24 +448,28 @@ def draw_dashboard():
     draw_text(
         brake_text,
         PANEL_LEFT + 14,
-        210,
+        y,
         LIGHT_GRAY,
         TINY_FONT
     )
+    y += 20
 
-    draw_section("FRONT VEHICLE PERCEPTION", 222)
+    draw_section("FRONT VEHICLE PERCEPTION", y)
+    y += 22
 
     draw_text(
         f"Detected: {leader_id or 'No vehicle'}",
         PANEL_LEFT + 14,
-        252
+        y
     )
+    y += 17
 
     draw_text(
         f"Distance: {format_distance(leader_gap)}",
         PANEL_LEFT + 14,
-        273
+        y
     )
+    y += 17
 
     speed_text = (
         f"Leader speed: {leader_speed * 3.6:.1f} km/h"
@@ -464,21 +480,24 @@ def draw_dashboard():
     draw_text(
         speed_text,
         PANEL_LEFT + 14,
-        294
+        y
     )
+    y += 17
 
     draw_text(
         f"Closing speed: {relative_speed:.2f} m/s",
         PANEL_LEFT + 14,
-        315
+        y
     )
+    y += 17
 
     draw_text(
         f"Predicted gap (2s): {format_distance(predicted_gap)}",
         PANEL_LEFT + 14,
-        336,
+        y,
         YELLOW
     )
+    y += 17
 
     ttc_text = (
         f"TTC: {ttc:.2f} s"
@@ -494,9 +513,10 @@ def draw_dashboard():
     draw_text(
         ttc_text,
         PANEL_LEFT + 14,
-        357,
+        y,
         ttc_color
     )
+    y += 17
 
     leader_braking = (
         leader_id is not None
@@ -506,30 +526,34 @@ def draw_dashboard():
     draw_text(
         f"Leader sudden braking: {'YES' if leader_braking else 'NO'}",
         PANEL_LEFT + 14,
-        378,
+        y,
         RED if leader_braking else LIGHT_GRAY
     )
+    y += 17
 
     draw_text(
         f"Radar / Fusion: {sensor_state} | Outage: {'ON' if sensor_outage['active'] else 'OFF'}",
         PANEL_LEFT + 14,
-        399,
+        y,
         GREEN if sensor_state == "NORMAL" else ORANGE
     )
+    y += 17
 
     draw_text(
         f"Estimated distance: {format_distance(estimated_gap)}",
         PANEL_LEFT + 14,
-        420,
+        y,
         YELLOW
     )
+    y += 21
 
-    draw_section("LANE CHANGE EVALUATION", 445)
+    draw_section("LANE CHANGE EVALUATION", y)
+    y += 22
 
     current_lane = ego_lane_controller.changer.current_lane
     adjacent_lanes = ROAD.get_adjacent_lanes(current_lane)
 
-    for index, lane in enumerate(adjacent_lanes):
+    for lane in adjacent_lanes:
         result = lane_evaluations.get(lane)
 
         if result is None:
@@ -541,68 +565,82 @@ def draw_dashboard():
         draw_text(
             f"Lane {lane + 1}: {'SAFE' if safe else 'UNSAFE'}",
             PANEL_LEFT + 14,
-            435 + index * 42,
+            y,
             color
         )
+        y += 16
 
         reason = friendly_reason(result["reason"])
 
         draw_text(
-            reason[:34],
+            reason[:38],
             PANEL_LEFT + 14,
-            454 + index * 42,
+            y,
             LIGHT_GRAY,
             TINY_FONT
         )
+        y += 18
 
-    draw_section("SYSTEM STATUS", 535)
+    y += 4
+    draw_section("SYSTEM STATUS", y)
+    y += 22
 
     draw_text(
         f"Lane changes: {lane_change_count}",
         PANEL_LEFT + 14,
-        562
+        y
     )
+    y += 17
 
     draw_text(
         f"Sudden braking events: {sudden_braking_count}",
         PANEL_LEFT + 14,
-        583,
+        y,
         RED if active_braking_vehicles else LIGHT_GRAY
     )
+    y += 17
 
     draw_text(
         f"Ego braking responses: {ego_response_count}",
         PANEL_LEFT + 14,
-        604,
+        y,
         ORANGE
     )
+    y += 17
 
     draw_text(
         f"Emergency braking events: {emergency_count}",
         PANEL_LEFT + 14,
-        625,
+        y,
         ORANGE
     )
+    y += 17
 
     draw_text(
         f"Collision: {'YES' if collision else 'NO'}",
         PANEL_LEFT + 14,
-        646,
+        y,
         RED if collision else GREEN
     )
+    y += 21
 
-    draw_section("LIVE SYSTEM EVENTS", 672)
+    draw_section("LIVE SYSTEM EVENTS", y)
+    y += 22
 
     visible_events = event_log[-4:]
 
     for index, message in enumerate(visible_events):
+        if y + 14 > HEIGHT - 6:
+            break
+
         draw_text(
-            message[:39],
+            message[:42],
             PANEL_LEFT + 14,
-            698 + index * 12,
+            y,
             YELLOW if index == len(visible_events) - 1 else LIGHT_GRAY,
             TINY_FONT
         )
+        y += 15
 
 
 # --------------------------------------------------
