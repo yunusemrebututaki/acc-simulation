@@ -1,5 +1,5 @@
 ﻿numpy
 matplotlib
 pillow
-pygame
+pygame-ce
 pytest
