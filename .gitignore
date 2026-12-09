@@ -1,0 +1,11 @@
+﻿__pycache__/
+.venv/
+.pytest_cache/
+*.pyc
+results/*
+!results/acc_overview.png
+!results/acc_kinematics_jerk.png
+!results/acc_lanes_and_sensor_failsafe.png
+!results/acc_animation.gif
+!results/project_performance_summary.csv
+!results/project_performance_summary.txt

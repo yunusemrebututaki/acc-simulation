@@ -1,0 +1,36 @@
+﻿Experiment,Scenario,Metric,Value,Unit
+Radar Noise,B - Noisy,Gap RMSE,0.497,m
+Radar Noise,B - Kalman,Gap RMSE,0.237,m
+Radar Noise,E - Noisy,Speed RMSE,0.302,m/s
+Radar Noise,E - Kalman,Speed RMSE,0.208,m/s
+Monte Carlo,C - Noisy,Collision Rate,18,%
+Monte Carlo,C - Kalman,Collision Rate,24,%
+Sensor Robustness,B - Fail-safe,Minimum Gap,20.04,m
+Sensor Robustness,E - Fail-safe,Minimum Gap,7.26,m
+Severe Emergency Braking,Three Vehicles,Minimum Following Gap,4.54,m
+Emergency Braking Distance,20 m/s,Stopping Distance,30.94,m
+Braking Comparison,Comfort Braking,Stopping Distance,70.7,m
+Braking Comparison,Emergency Braking,Stopping Distance,30.94,m
+Braking Comparison,Ideal Instant Braking,Stopping Distance,24.5,m
+Adaptive Time Gap,A - Adaptive,Minimum Gap,42.5,m
+Adaptive Time Gap,B - Adaptive,Minimum Gap,22.73,m
+Adaptive Time Gap,C - Adaptive,Minimum Gap,8.66,m
+Adaptive Time Gap,D - Adaptive,Minimum Gap,5.65,m
+Adaptive Time Gap,E - Adaptive,Minimum Gap,8.22,m
+Road Conditions,Dry,Stopping Distance,30.94,m
+Road Conditions,Wet,Stopping Distance,44.6,m
+Road Conditions,Snow,Stopping Distance,89.67,m
+Road Conditions,Ice,Stopping Distance,256.44,m
+Cut-in / Cut-out,Traffic Events,Detected Events,4,events
+Sensor Fusion,Normal Operation,Raw Radar RMSE,0.5355,m
+Sensor Fusion,Normal Operation,Kalman RMSE,0.308,m
+Sensor Fusion,Normal Operation,Fusion RMSE,0.3009,m
+Sensor Fusion,5 s Outage,Kalman Hold RMSE,3.2077,m
+Sensor Fusion,5 s Outage,Fusion RMSE,0.7254,m
+Parameter Optimization,81 Combinations,Baseline Score,12.0728,score
+Parameter Optimization,81 Combinations,Optimized Score,10.144,score
+Parameter Optimization,81 Combinations,Score Improvement,15.98,%
+Integrated Simulation (100 s),2000 Samples,Ego CAB Events,0,events
+Integrated Simulation (100 s),2000 Samples,Collisions,0,collisions
+Collision Stress Test,"10 Seeds (incl. 606, 909, 1001)",Collision-Free Scenarios,10,scenarios
+Collision Stress Test,"10 Seeds (incl. 606, 909, 1001)",Worst Minimum Gap,9.88,m
