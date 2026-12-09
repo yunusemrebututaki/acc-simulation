@@ -5,13 +5,15 @@ A Python-based Adaptive Cruise Control simulation designed to investigate vehicl
 The project combines longitudinal vehicle control, radar-based perception, Kalman filtering, sensor fusion, fail-safe behavior, and multi-vehicle traffic simulation in a modular environment.
 
 <p align="center">
-  <img src="results/acc_animation.gif" alt="ACC Simulation Animation" width="850">
+  <img src="results/acc_animation.gif" alt="Integrated three-lane ACC simulation with live traffic, lane changes, and safety dashboard" width="850">
 </p>
 <p align="center">
   <b>Python · Pygame · NumPy · Matplotlib · Kalman Filtering · Sensor Fusion</b>
 </p>
 
 ## Simulation Overview
+
+The animated preview above is captured directly from the integrated Pygame simulation (`src/realtime_simulation.py`), including its three-lane traffic, live dashboard, autonomous lane changes, and emergency-response behavior. Regenerate it with `python -m src.generate_integrated_animation`.
 
 The simulation models an ego vehicle driving in a three-lane road environment surrounded by dynamically moving traffic vehicles.
 
